@@ -1406,12 +1406,12 @@ def main():
     child_raw = pd.read_excel(input_path, sheet_name='Child')
     td_raw = pd.read_excel(input_path, sheet_name='Td')
     indicators_2025 = pd.read_excel(input_path, sheet_name='2025_indicators')
-    td_alod_template = pd.read_excel(input_path, sheet_name='Td_alod')
-    alod_cummu_template = pd.read_excel(input_path, sheet_name='ALOD_cummu')
-    idp_template = pd.read_excel(input_path, sheet_name='IDP')
+    td_alod_template = pd.read_excel(input_path, sheet_name='Td_alod').rename(columns={'Year': 'Period'})
+    alod_cummu_template = pd.read_excel(input_path, sheet_name='ALOD_cummu').rename(columns={'Year': 'Period'})
+    idp_template = pd.read_excel(input_path, sheet_name='IDP').rename(columns={'Year': 'Period'})
     # Td2 indicator template (optional)
     try:
-        td2_template = pd.read_excel(input_path, sheet_name='Td2_indicator')
+        td2_template = pd.read_excel(input_path, sheet_name='Td2_indicator').rename(columns={'Year': 'Period'})
     except Exception:
         td2_template = pd.DataFrame()
 
@@ -1479,7 +1479,7 @@ def main():
             print("  done")
             
             print("Writing yearly_cumulative sheet...")
-            yearly_cumulative_df.to_excel(writer, sheet_name='yearly_cumulative', index=False)
+            yearly_cumulative_df.rename(columns={'period': 'Year'}).to_excel(writer, sheet_name='yearly_cumulative', index=False)
             print("  done")
             
             print("Writing cumulative sheet...")
@@ -1487,19 +1487,19 @@ def main():
             print("  done")
             
             print("Writing indicators sheet...")
-            indicators_2025.to_excel(writer, sheet_name='indicators', index=False)
+            indicators_2025.rename(columns={'Period': 'Year'}).to_excel(writer, sheet_name='indicators', index=False)
             print("  done")
 
             print("Writing Td_alod sheet...")
-            td_alod_df.to_excel(writer, sheet_name='Td_alod', index=False)
+            td_alod_df.rename(columns={'Period': 'Year', 'period': 'Year'}).to_excel(writer, sheet_name='Td_alod', index=False)
             print("  done")
 
             print("Writing ALOD_cummu sheet...")
-            alod_cummu_df.to_excel(writer, sheet_name='ALOD_cummu', index=False)
+            alod_cummu_df.rename(columns={'Period': 'Year', 'period': 'Year'}).to_excel(writer, sheet_name='ALOD_cummu', index=False)
             print("  done")
 
             print("Writing IDP sheet...")
-            idp_df.to_excel(writer, sheet_name='IDP', index=False)
+            idp_df.rename(columns={'Period': 'Year'}).to_excel(writer, sheet_name='IDP', index=False)
             print("  done")
 
             print("Writing IDP_annual sheet...")
@@ -1507,7 +1507,7 @@ def main():
             print("  done")
 
             print("Writing Td2_indicator sheet...")
-            td2_df.to_excel(writer, sheet_name='Td2_indicator', index=False)
+            td2_df.rename(columns={'Period': 'Year', 'period': 'Year'}).to_excel(writer, sheet_name='Td2_indicator', index=False)
             print("  done")
         print("File write completed successfully")
     except Exception as e:
