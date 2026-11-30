@@ -993,10 +993,10 @@ with pd.ExcelWriter(DST, engine="openpyxl") as writer:
   df.to_excel(writer, sheet_name="Child", index=False)
   td_df.to_excel(writer, sheet_name="Td", index=False)
   indicators_df.to_excel(writer, sheet_name="2025_indicators", index=False)
-  td_alod_df.to_excel(writer, sheet_name="Td_alod", index=False)
-  alod_cummu_df.to_excel(writer, sheet_name="ALOD_cummu", index=False)
-  idp_df.to_excel(writer, sheet_name="IDP", index=False)
-  td2_df.to_excel(writer, sheet_name="Td2_indicator", index=False)
+  td_alod_df.rename(columns={"Period": "Year"}).to_excel(writer, sheet_name="Td_alod", index=False)
+  alod_cummu_df.rename(columns={"Period": "Year"}).to_excel(writer, sheet_name="ALOD_cummu", index=False)
+  idp_df.rename(columns={"Period": "Year"}).to_excel(writer, sheet_name="IDP", index=False)
+  td2_df.rename(columns={"Period": "Year"}).to_excel(writer, sheet_name="Td2_indicator", index=False)
 
   # Highlight children_code rows with any verification error on the Child sheet.
   child_ws = writer.book["Child"]
